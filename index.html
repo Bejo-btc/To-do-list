@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/normalize.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <title>To Do Tasks</title>
+</head>
+
+<body>
+    <div class="container d-flex justify-content-center align-items-center ">
+
+        <img src="images/bg-desktop-dark.jpg" alt="background-img" class="w-100">
+        <div class="wrapper  position-absolute translate-misddle">
+            <div class="title mb-4 d-flex justify-content-between align-items-center">
+                <h1 class="text-white d-inline">TODO</h1>
+                <img src="images/icon-sun.svg" alt="sun-icon" class="">
+            </div>
+            <div class="tasks ">
+
+                <input type="text" placeholder="Create a new Todo..." class="mb-3  active" id="add">
+
+                <div id="task">
+                    <div class="task mb-4">
+                        <div class="position-relative">
+                            <div class="check">
+                                <img src="images/icon-check.svg" alt="" class="done" style="display: block;" id="done">
+                            </div>
+                            <input type="text" value="" placeholder="finsh the task" class="finsh">
+                            <img src="images/icon-cross.svg" alt="" class="position-absolute cross">
+                        </div>
+                    </div>
+                </div>
+                <!-- one task -->
+                <div class="total d-flex justify-content-between align-items-center p-3 mb-5">
+                    <span id="count">5 items left</span>
+
+                    <div class="state">
+                        <span class="on">All</span>
+                        <span class="mx-3">Active</span>
+                        <span>Completed</span>
+                    </div>
+                    <div class="info">
+                        <span>Claer</span>
+                        <span>Completed</span>
+                    </div>
+                </div>
+
+                <p class=" text-center fw-bold"> Drag and drop to reorder list</p>
+            </div>
+        </div>
+    </div>
+    </div>
+    <script>
+
+
+        let tasks = [
+            {
+                "titel": "mission one",
+                "isDone": false
+            },
+            {
+                "titel": "mission two",
+                "isDone": true
+            },
+            {
+                "titel": "mission there",
+                "isDone": false
+            }
+        ]
+        function fillOnThePage() {
+
+
+            document.getElementById("task").innerHTML = ""
+            let index = 0
+            for (let item of tasks) {
+                let content =
+                    `
+            <div class="task ">
+                <div class="position-relative">
+                    <div class="check check-on-click" id="check-js">
+                        <img src="images/icon-check.svg" alt="" class="done done-on-click" onclick="check(${index}) id="done-js">
+                    </div>
+                     <input type="text" value="${item.titel}" placeholder="add new to do" id="new"  class="finsh-input" onclick="isDone(${index})">
+                     <img src="images/icon-cross.svg" onclick="deleteTask(${index})" alt="" class="position-absolute cross">
+                </div>
+            </div>
+        `
+                document.getElementById("task").innerHTML += content
+                index++
+
+            }
+
+            // update the count display
+            const countSpan = document.getElementById("count")
+            const n = tasks.length
+            countSpan.textContent = n + (n === 1 ? " item left" : " items left")
+        }
+
+        fillOnThePage()
+        document.getElementById("add").addEventListener("keydown", function (event) {
+            if (event.key === "Enter") {
+                let theTask = document.getElementById("add").value.trim();
+                if (theTask) {
+                    let tasksObj = { "titel": theTask };
+                    tasks.push(tasksObj);
+                    fillOnThePage();
+                    document.getElementById("add").value = ""; // clear input
+                }
+            }
+        });
+
+        function deleteTask(index) {
+            tasks.splice(index, 1)
+            fillOnThePage()
+        }
+        function isDone(index) {
+            document.getElementById("done-js").style.display = "block";
+            document.getElementById("check-js").style.background = "background: linear-gradient(hsl(192, 100%, 67%) , hsl(280, 87%, 65%));";
+        }
+        isDone()
+
+
+        
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,143 @@
+:root {
+    --Gray50: hsl(0, 0%, 98%);
+    --purple300: hsl(234, 39%, 85%);
+    --Gray300: hsl(233, 11%, 84%);
+    --Gray600: hsl(236, 9%, 61%);
+    --Navy850: hsl(235, 19%, 35%);
+    /* Dark Theme*/
+    --Navy950: hsl(235, 21%, 11%);
+    --Navy900: hsl(235, 24%, 19%);
+    --Purple300: hsl(234, 39%, 85%);
+    --Purple100: (hover): hsl(236, 33%, 92%);
+    --Purple600: hsl(235, 16%, 43%);
+    --Purple700: hsl(233, 14%, 35%);
+    --Purple800: hsl(237, 14%, 26%);
+    --Gray600: hsl(236, 9%, 61%);
+    /* Primary */
+    --Blue500: hsl(220, 98%, 61%);
+   --CheckBackground: linear-gradient hsl(192, 100%, 67%) to hsl(280, 87%, 65%);
+}
+
+@import url(https://fonts.google.com/specimen/Josefin+Sans);
+
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+
+body {
+    font-family: Josefin Sans;
+    background-color: var(--Navy950) !important;
+}
+
+.container {
+    padding-right: 15px;
+    padding-left: 15px;
+    margin-left: 20px auto;
+    margin-right: 20px auto;
+}
+
+h1 {
+    letter-spacing: 15px;
+}
+
+.wrapper {
+    width: 50%;
+    /* let it 20% or 25 after you finsh */
+    height: 400px;
+    top: 9%;
+}
+
+.top {
+    margin: auto;
+}
+
+input {
+    background-color: var(--Navy900);
+    border: 0;
+    border-bottom: 0.5px solid var(--Purple800);
+    padding: 12px 60px;
+    color: var(--purple300);
+    width: 100%;
+    /* position: relative; */
+}
+
+.cross {
+    right: 19px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.check {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 25px;
+    height: 25px;
+    padding: 4px;
+    border-radius: 50%;
+    border: 1px solid var(--Navy850);
+   
+}
+.finsh-input{
+    text-decoration: line-through;
+    color: var(--Purple700);
+ }
+
+/* .check-on-click{
+     background: linear-gradient(hsl(192, 100%, 67%) , hsl(280, 87%, 65%));
+ } */
+
+.done{
+    transition: 0.3s;
+    display: none; 
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50% , -50%);
+}
+
+/* .done-on-click{
+    display: block;
+} */
+.active {
+    border-radius: 4px;
+    border-bottom: none;
+}
+
+input::placeholder {
+    color: var(--Navy800)
+}
+
+input ::placeholder:focus {
+    display: none;
+    /* need adjest */
+}
+
+.tasks {
+    box-shadow: 5px;
+}
+
+.total {
+    background-color: var(--Navy900);
+    box-shadow: 0px 10px 19px -1px black;
+}
+
+.total span {
+    color: var(--Gray600);
+    transition: 0.2s;
+}
+
+.total span:hover{
+    color: var(--Purple300);
+}
+
+.total .state .on {
+    color: var(--Blue500);
+}
+
+.drop {
+    color: var(--Purple100);
+}
