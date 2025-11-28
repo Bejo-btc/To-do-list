@@ -42,10 +42,10 @@ h1 {
 }
 
 .wrapper {
-    width: 50%;
+    width: 500px;
     /* width =  24 top = 15   after you finsh fix it */
     height: 400px;
-    top: 9%;
+    top: 9%; 
 }
 
 .top {
