@@ -45,7 +45,7 @@ h1 {
     width: 500px;
     /* width =  24 top = 15   after you finsh fix it */
     height: 400px;
-    top: 9%; 
+    top: 9%;
 }
 
 .top {
@@ -56,8 +56,8 @@ input {
     border: none;
     border-bottom: 0.5px solid var(--Purple300);
     border-radius: 4px;
-    padding: 15px 60px;
-    color: var(--purple300);
+    padding: 18px 60px;
+    color: var(--purple700);
     width: 100%;
     /* position: relative; */
 }
@@ -78,16 +78,20 @@ input {
     padding: 4px;
     border-radius: 50%;
     border: 1px solid var(--purple300);
-    /* background: var(--CheckBackground) */
+}
+
+.complete {
+    background: var(--CheckBackground);
 }
 
 .finsh-input {
     text-decoration: line-through;
-    color: var(--Purple700);
+    color: var(--Purple300);
 }
 
 .done {
     transition: 0.3s;
+    /* make it desplay : block */
     /* display: none;  */
     position: absolute;
     left: 50%;
@@ -111,6 +115,10 @@ input:focus {
     /* need adjest */
 }
 
+#list {
+    box-shadow: 0px 14px 14px -5px #000000ad;
+}
+
 .tasks {
     box-shadow: 5px;
 }
@@ -118,7 +126,7 @@ input:focus {
 .total {
     background-color: white;
     border-bottom: 0.5px solid var(--Purple300);
-      box-shadow: 0px 2px 9px -5px black;
+
 }
 
 .total span {
@@ -131,6 +139,8 @@ input:focus {
     color: var(--Navy800);
 }
 
-.total /*.state*/ .on {
+.total
+
+.on {
     color: var(--Blue500);
 }

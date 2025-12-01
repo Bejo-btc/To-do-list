@@ -62,11 +62,11 @@
         let tasks = [
             {
                 "title": "mission one",
-                "isDone": false
+                "isDone": true
             },
             {
                 "title": "mission two",
-                "isDone": true
+                "isDone": false
             },
             {
                 "title": "mission there",
@@ -74,6 +74,7 @@
             }
         ]
 
+        tasks = JSON.parse(localStorage.getItem("items"));
 
         function fillOnThePage() {
             document.getElementById("all").innerHTML = ""
@@ -84,10 +85,10 @@
                     `
                 <div id="all">
                     <div class="task position-relative">
-                        <div class="check" >
+                        <div class="check ${item.isDone ? "complete" : ''}">
                             <img src="images/icon-check.svg" alt="check" class="done position-absolute" onclick=completeTask(${index})>
                         </div>
-                        <input type="text" placeholder=" Create new todo..." value="${item.title}"> <img src="images/icon-cross.svg"
+                        <input type="text" placeholder=" Create new todo..." value="${item.title}" class="${item.isDone ? "finsh-input" : ''}"> <img src="images/icon-cross.svg"
                             alt="cross" class="position-absolute cross" onclick=deleteTask(${index})>             
                         </div>
                     <!-- one task -->
@@ -108,6 +109,7 @@
                 "isDone": false
             }
             tasks.push(taskObj)
+            storgeItems()
             fillOnThePage()
         })
 
@@ -117,6 +119,7 @@
             let item = confirm("delete: " + task.title + "?")
             if (item) {
                 tasks.splice(index, 1)
+                storgeItems()
                 fillOnThePage()
             }
 
@@ -124,19 +127,24 @@
 
         function completeTask(index) {
             let task = tasks[index]
-            alert(task.title)
+            task.isDone = !task.isDone
+            storgeItems()
+            // another way
+            // if (task.isDone) {
+            //     task.isDone = false
+            // } else {
+            //     task.isDone = true
+            // }
+            fillOnThePage()
         }
 
 
 
-
-
-
-
-
-
-
-
+        // ============== Storege Funtions ================
+        function storgeItems() {
+            let arrayString = JSON.stringify("tasks")
+            let task = localStorage.setItem('items', tasks)
+        }
         /* edit any task
         function editTask(index) {
              let newTask = prompt("adjest")
