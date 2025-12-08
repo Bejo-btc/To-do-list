@@ -97,22 +97,19 @@ input {
     color: var(--Purple700);
  }
 
-/* .check-on-click{
+.cheched{
      background: linear-gradient(hsl(192, 100%, 67%) , hsl(280, 87%, 65%));
- } */
+ } 
 
-.done{
+.check-icon{
     transition: 0.3s;
-    display: none; 
     position: absolute;
     left: 50%;
     top: 50%;
     transform: translate(-50% , -50%);
 }
 
-/* .done-on-click{
-    display: block;
-} */
+
 .active {
     border-radius: 4px;
     border-bottom: none;
