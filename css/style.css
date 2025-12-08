@@ -38,16 +38,27 @@ body {
     margin-right: 20px auto;
 }
 
+.dark-back-ground{
+    background-size: cover;
+
+}
+
 h1 {
     letter-spacing: 15px;
 }
 
 .wrapper {
-    width: 50%;
+    width: 500px;
     /* let it 20% or 25 after you finsh */
     height: 400px;
     top: 9%;
 }
+
+/*  @media (767px) {
+   make the wrapper width in mobile 350px and 
+    the image higth 200px 
+} 
+*/
 
 .top {
     margin: auto;
