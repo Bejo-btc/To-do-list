@@ -82,10 +82,10 @@
                     `
             <div class="task ">
                 <div class="position-relative">
-                    <div class="check ${item.isDone ?"cheched" :""} " id="check-js"  onclick="completedTask(index)">
+                    <div class="check ${item.isDone ? "cheched" : ""} " onclick="completedTask(${index})">
                         <img src="images/icon-check.svg" alt="" class="check-icon" onclick="check(${index}) id="done-js">
                     </div>
-                     <input type="text" value="${item.titel}" placeholder="add new to do" id="new"   onclick="isDone(${index})">
+                     <input type="text" value="${item.titel}" placeholder="add new to do"  class="${item.isDone ? "finsh-input" : ""} " onclick="completedTask(${index})">
                      <img src="images/icon-cross.svg" onclick="deleteTask(${index})" alt="" class="position-absolute cross">
                 </div>
             </div>
@@ -120,12 +120,12 @@
 
         }
 
-        function completedTask(){
-           let task = tasks[index] 
-           tasks.isDone? !tasks.isDone
-           fillOnThePage()
+        function completedTask(index) {
+            let task = tasks[index]
+            tasks.isDone = true
+            fillOnThePage()
         }
-        completedTask()
+
 
 
     </script>
