@@ -87,21 +87,22 @@
         ]
         function fillOnThePage() {
 
+           JSON.parse(localStorage.getItem("items"));
             document.getElementById("task").innerHTML = ""
             let index = 0
             for (let item of tasks) {
                 let content =
-                    `
-    <div class="task ">
-    <div class="position-relative">
-    <div class="check ${item.isDone ? "cheched" : ""} " onclick="completedTask(${index})">
-        ${item.isDone ? ` <img src="images/icon-check.svg" alt=""  class="check-icon" > ` : ``}
-            </div>
-                <input type="text" value="${item.titel}" placeholder="add new to do"  class="${item.isDone ? "finsh-input" : ""} " onclick="completedTask(${index})">
-                <img src="images/icon-cross.svg" onclick="deleteTask(${index})" alt="" class="position-absolute cross">
-        </div>
-    </div>
-        `
+             `
+                <div class="task ">
+                    <div class="position-relative">
+                        <div class="check ${item.isDone ? "cheched" : ""} " onclick="completedTask(${index})">
+                        ${item.isDone ? ` <img src="images/icon-check.svg" alt=""  class="check-icon" > ` : ``}
+                        </div>
+                            <input type="text" value="${item.titel}" placeholder="add new to do"  class="${item.isDone ? "finsh-input" : ""} " onclick="completedTask(${index})">
+                            <img src="images/icon-cross.svg" onclick="deleteTask(${index})" alt="" class="position-absolute cross">
+                    </div>
+                </div>
+             `
                 document.getElementById("task").innerHTML += content
                 index++
 
@@ -116,6 +117,8 @@
                 if (theTask) {
                     let tasksObj = { "titel": theTask };
                     tasks.push(tasksObj);
+                    let arrayString = JSON.stringify(tasks)
+                    localStorage.setItem("items", arrayString)
                     fillOnThePage();
                     document.getElementById("add").value = ""; // clear input
                 }
@@ -137,6 +140,7 @@
             tasks[index].isDone = !tasks[index].isDone
             fillOnThePage()
         }
+
 
 
 
