@@ -134,7 +134,7 @@
 
         function completedTask(index) {
             let item = tasks[index]
-            tasks.isDone = true
+            tasks[index].isDone = !tasks[index].isDone
             fillOnThePage()
         }
 
