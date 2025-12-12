@@ -61,15 +61,27 @@
 
         let tasks = [
             {
-                "titel": "mission one",
-                "isDone": false
-            },
-            {
-                "titel": "mission two",
+                "titel": "Complete online java Script cource ",
                 "isDone": true
             },
             {
-                "titel": "mission there",
+                "titel": "jog around the park 3x",
+                "isDone": false
+            },
+            {
+                "titel": "10 minutes meditation ",
+                "isDone": false
+            },
+            {
+                "titel": "read for 1 hour ",
+                "isDone": false
+            },
+            {
+                "titel": "pick up grocreies",
+                "isDone": false
+            },
+            {
+                "titel": "Complete Todo App on Front Mentor",
                 "isDone": false
             }
         ]
@@ -80,16 +92,16 @@
             for (let item of tasks) {
                 let content =
                     `
-            <div class="task ">
-                <div class="position-relative">
-                    <div class="check ${item.isDone ? "cheched" : ""} " onclick="completedTask(${index})">
-                        <img src="images/icon-check.svg" alt="" class="check-icon" onclick="check(${index}) id="done-js">
-                    </div>
-                     <input type="text" value="${item.titel}" placeholder="add new to do"  class="${item.isDone ? "finsh-input" : ""} " onclick="completedTask(${index})">
-                     <img src="images/icon-cross.svg" onclick="deleteTask(${index})" alt="" class="position-absolute cross">
-                </div>
+    <div class="task ">
+    <div class="position-relative">
+    <div class="check ${item.isDone ? "cheched" : ""} " onclick="completedTask(${index})">
+        ${item.isDone ? ` <img src="images/icon-check.svg" alt=""  class="check-icon" > ` : ``}
             </div>
-              `
+                <input type="text" value="${item.titel}" placeholder="add new to do"  class="${item.isDone ? "finsh-input" : ""} " onclick="completedTask(${index})">
+                <img src="images/icon-cross.svg" onclick="deleteTask(${index})" alt="" class="position-absolute cross">
+        </div>
+    </div>
+        `
                 document.getElementById("task").innerHTML += content
                 index++
 
@@ -121,7 +133,7 @@
         }
 
         function completedTask(index) {
-            let task = tasks[index]
+            let item = tasks[index]
             tasks.isDone = true
             fillOnThePage()
         }

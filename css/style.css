@@ -15,7 +15,7 @@
     --Gray600: hsl(236, 9%, 61%);
     /* Primary */
     --Blue500: hsl(220, 98%, 61%);
-   --CheckBackground: linear-gradient hsl(192, 100%, 67%) to hsl(280, 87%, 65%);
+    --CheckBackground: linear-gradient hsl(192, 100%, 67%) to hsl(280, 87%, 65%);
 }
 
 @import url(https://fonts.google.com/specimen/Josefin+Sans);
@@ -38,7 +38,7 @@ body {
     margin-right: 20px auto;
 }
 
-.dark-back-ground{
+.dark-back-ground {
     background-size: cover;
 
 }
@@ -90,24 +90,24 @@ input {
     padding: 4px;
     border-radius: 50%;
     border: 1px solid var(--Navy850);
-   
+
 }
-.finsh-input{
+
+
+.finsh-input {
     text-decoration: line-through;
     color: var(--Purple700);
- }
+}
 
-.cheched{
-     background: linear-gradient(hsl(192, 100%, 67%) , hsl(280, 87%, 65%));
- } 
-
+.cheched {
+    background: linear-gradient(hsl(192, 100%, 67%), hsl(280, 87%, 65%));
+}
 .check-icon{
     transition: 0.3s;
     position: absolute;
-    /* display: none; */
     left: 50%;
     top: 50%;
-    transform: translate(-50% , -50%);
+    transform: translate(-50%, -50%);
 }
 
 
@@ -139,7 +139,7 @@ input ::placeholder:focus {
     transition: 0.2s;
 }
 
-.total span:hover{
+.total span:hover {
     color: var(--Purple300);
 }
 
