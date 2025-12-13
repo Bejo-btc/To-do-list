@@ -42,7 +42,7 @@
 
                     <div class="state">
                         <span class="on">All</span>
-                        <span class="mx-3">Active</span>
+                        <span class="mx-3" id="active">Active</span>
                         <span>Completed</span>
                     </div>
                     <div class="info">
@@ -108,6 +108,7 @@
 
             }
             document.getElementById("count").innerHTML = `<span id="count">${tasks.length} items left</span>`
+             document.getElementById("active").innerHTML = `<span class="mx-3" id="active">Active </span>`
         }
 
         fillOnThePage()
@@ -141,7 +142,10 @@
             fillOnThePage()
         }
 
-
+        document.getElementById("active").addEventListener("click", function(){
+         let doneTask =  tasks.filter(item => item.isDone === true)
+         fillOnThePage()
+        })
 
 
     </script>
