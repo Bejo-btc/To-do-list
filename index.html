@@ -85,14 +85,19 @@
                 "isDone": false
             }
         ]
-        function fillOnThePage() {
 
-           JSON.parse(localStorage.getItem("items"));
+        
+    let saved =  JSON.parse( localStorage.getItem("items"));
+      alert(saved)
+
+
+        function fillOnThePage() {
+          
             document.getElementById("task").innerHTML = ""
             let index = 0
             for (let item of tasks) {
                 let content =
-             `
+                    `
                 <div class="task ">
                     <div class="position-relative">
                         <div class="check ${item.isDone ? "cheched" : ""} " onclick="completedTask(${index})">
@@ -108,7 +113,7 @@
 
             }
             document.getElementById("count").innerHTML = `<span id="count">${tasks.length} items left</span>`
-             document.getElementById("active").innerHTML = `<span class="mx-3" id="active">Active </span>`
+            document.getElementById("active").innerHTML = `<span class="mx-3" id="active">Active </span>`
         }
 
         fillOnThePage()
@@ -142,10 +147,10 @@
             fillOnThePage()
         }
 
-        document.getElementById("active").addEventListener("click", function(){
-         let doneTask =  tasks.filter(item => item.isDone === true)
-         fillOnThePage()
-        })
+        // document.getElementById("active").addEventListener("click", function(){
+        //  let doneTask =  tasks.filter(item => item.isDone === true)
+        //  fillOnThePage()
+        // })
 
 
     </script>
