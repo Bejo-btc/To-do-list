@@ -58,8 +58,8 @@
     </div>
     <script>
 
-
-        let tasks = [
+    let  saved =localStorage.getItem("items");
+        let tasks = saved ? JSON.parse(saved) : [
             {
                 "titel": "Complete online java Script cource ",
                 "isDone": true
@@ -85,7 +85,7 @@
                 "isDone": false
             }
         ]
-    let  todo = JSON.parse(localStorage.getItem("items"));
+
 
         function fillOnThePage() {
 
