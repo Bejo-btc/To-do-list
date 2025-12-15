@@ -85,12 +85,10 @@
                 "isDone": false
             }
         ]
-
-        
-     saved = ( localStorage.getItem("items"));
+    let  todo = JSON.parse(localStorage.getItem("items"));
 
         function fillOnThePage() {
-          
+
             document.getElementById("task").innerHTML = ""
             let index = 0
             for (let item of tasks) {
@@ -113,16 +111,20 @@
             document.getElementById("count").innerHTML = `<span id="count">${tasks.length} items left</span>`
             document.getElementById("active").innerHTML = `<span class="mx-3" id="active">Active </span>`
         }
-
         fillOnThePage()
+
+      
         document.getElementById("add").addEventListener("keydown", function (event) {
             if (event.key === "Enter") {
                 let theTask = document.getElementById("add").value.trim();
                 if (theTask) {
-                    let tasksObj = { "titel": theTask };
+                    let tasksObj = {
+                        "titel": theTask
+                    };
                     tasks.push(tasksObj);
-                    let arrayString = JSON.stringify(tasks)
-                    localStorage.setItem("items", arrayString)
+                    // localStorage
+                    let arrString = JSON.stringify(tasks)
+                    localStorage.setItem("items", arrString)
                     fillOnThePage();
                     document.getElementById("add").value = ""; // clear input
                 }
