@@ -16,7 +16,7 @@
     <div class="container d-flex justify-content-center align-items-center ">
 
         <img src="images/bg-desktop-dark.jpg" alt="background-img" class="w-100 dark-back-ground">
-        <div class="wrapper  position-absolute translate-misddle">
+        <div class="wrapper  position-absolute ">
             <div class="title mb-4 d-flex justify-content-between align-items-center">
                 <h1 class="text-white d-inline">TODO</h1>
                 <img src="images/icon-sun.svg" alt="sun-icon" class="">
@@ -55,11 +55,10 @@
             </div>
         </div>
     </div>
-    </div>
     <script>
 
-    let  saved =localStorage.getItem("items");
-        let tasks = saved ? JSON.parse(saved) : [
+        let savedTasks = localStorage.getItem("items");
+        let tasks = savedTasks ? JSON.parse(savedTasks) : [
             {
                 "titel": "Complete online java Script cource ",
                 "isDone": true
@@ -108,23 +107,24 @@
                 index++
 
             }
-            document.getElementById("count").innerHTML = `<span id="count">${tasks.length} items left</span>`
+
+            document.getElementById("count").innerHTML = `<span id="count">${count()} items left</span>`
             document.getElementById("active").innerHTML = `<span class="mx-3" id="active">Active </span>`
         }
         fillOnThePage()
 
-      
+
         document.getElementById("add").addEventListener("keydown", function (event) {
             if (event.key === "Enter") {
                 let theTask = document.getElementById("add").value.trim();
                 if (theTask) {
                     let tasksObj = {
-                        "titel": theTask
+                        "titel": theTask,
+                        isDone : false
                     };
                     tasks.push(tasksObj);
                     // localStorage
-                    let arrString = JSON.stringify(tasks)
-                    localStorage.setItem("items", arrString)
+                    storeTasks()
                     fillOnThePage();
                     document.getElementById("add").value = ""; // clear input
                 }
@@ -136,6 +136,7 @@
             let item = confirm("Delete :" + `${task.titel}`)
             if (item) {
                 tasks.splice(index, 1)
+                storeTasks()
                 fillOnThePage()
             }
 
@@ -144,9 +145,20 @@
         function completedTask(index) {
             let item = tasks[index]
             tasks[index].isDone = !tasks[index].isDone
+            storeTasks()
             fillOnThePage()
         }
+        // ===================  Storage functions ===========================
 
+        function storeTasks() {
+            let arrString = JSON.stringify(tasks)
+            localStorage.setItem("items", arrString)
+        }
+
+
+function count(){
+    return tasks.filter(task => !tasks.isDone).length
+}
         // document.getElementById("active").addEventListener("click", function(){
         //  let doneTask =  tasks.filter(item => item.isDone === true)
         //  fillOnThePage()
