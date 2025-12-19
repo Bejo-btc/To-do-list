@@ -57,7 +57,7 @@
     <script>
 
         let savedTasks = localStorage.getItem("items");
-        let tasks = savedTasks ? JSON.parse(savedTasks) : [
+        tasks = savedTasks ? JSON.parse(savedTasks) : [
             {
                 "titel": "Complete online java Script cource ",
                 "isDone": true
@@ -94,7 +94,8 @@
                 filterdTasks = (tasks.filter(!task.isDone))
             }else if (curentfilter === "completed"){
                 filterdTasks = (tasks.filter(item.isDone))
-            }
+            };
+
             let index = 0
             for (let item of tasks) {
                 let content =
@@ -164,6 +165,8 @@
             let arrString = JSON.stringify(tasks)
             localStorage.setItem("items", arrString)
         }
+
+    
 
 
         // document.getElementById("active").addEventListener("click", function(){
