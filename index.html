@@ -41,13 +41,12 @@
                     <span id="count">5 items left</span>
 
                     <div class="state">
-                        <span class="on">All</span>
+                        <span id="all">All</span>
                         <span class="mx-3" id="active">Active</span>
-                        <span>Completed</span>
+                        <span is="completed">Completed</span>
                     </div>
                     <div class="info">
-                        <span>Claer</span>
-                        <span>Completed</span>
+                        <span id="clear">Claer Completed</span>
                     </div>
                 </div>
 
@@ -88,7 +87,14 @@
 
         function fillOnThePage() {
 
-            document.getElementById("task").innerHTML = ""
+            document.getElementById("task").innerHTML = "";
+            let curentfilter = "all";
+
+            if (curentfilter === "acive"){
+                filterdTasks = (tasks.filter(!task.isDone))
+            }else if (curentfilter === "completed"){
+                filterdTasks = (tasks.filter(item.isDone))
+            }
             let index = 0
             for (let item of tasks) {
                 let content =
@@ -109,10 +115,13 @@
             }
 
             document.getElementById("count").innerHTML = `<span id="count">${count()} items left</span>`
-            document.getElementById("active").innerHTML = `<span class="mx-3" id="active">Active </span>`
         }
         fillOnThePage()
 
+        // count number of unfinshed tasks
+        function count() {
+            return tasks.filter(task => !task.isDone).length
+        }
         // add task
         document.getElementById("add").addEventListener("keydown", function (event) {
             if (event.key === "Enter") {
@@ -157,9 +166,6 @@
         }
 
 
-        function count() {
-            return tasks.filter(task => !tasks.isDone).length
-        }
         // document.getElementById("active").addEventListener("click", function(){
         //  let doneTask =  tasks.filter(item => item.isDone === true)
         //  fillOnThePage()
