@@ -113,14 +113,14 @@
         }
         fillOnThePage()
 
-
+        // add task
         document.getElementById("add").addEventListener("keydown", function (event) {
             if (event.key === "Enter") {
                 let theTask = document.getElementById("add").value.trim();
                 if (theTask) {
                     let tasksObj = {
                         "titel": theTask,
-                        isDone : false
+                        isDone: false
                     };
                     tasks.push(tasksObj);
                     // localStorage
@@ -131,6 +131,7 @@
             }
         });
 
+        // delete task
         function deleteTask(index) {
             let task = tasks[index]
             let item = confirm("Delete :" + `${task.titel}`)
@@ -141,7 +142,7 @@
             }
 
         }
-
+        // tark tasks as completed
         function completedTask(index) {
             let item = tasks[index]
             tasks[index].isDone = !tasks[index].isDone
@@ -156,9 +157,9 @@
         }
 
 
-function count(){
-    return tasks.filter(task => !tasks.isDone).length
-}
+        function count() {
+            return tasks.filter(task => !tasks.isDone).length
+        }
         // document.getElementById("active").addEventListener("click", function(){
         //  let doneTask =  tasks.filter(item => item.isDone === true)
         //  fillOnThePage()
