@@ -88,14 +88,15 @@
         function fillOnThePage() {
 
             document.getElementById("task").innerHTML = "";
-            let curentfilter = "all";
-
-            if (curentfilter === "acive"){
-                filterdTasks = (tasks.filter(!task.isDone))
-            }else if (curentfilter === "completed"){
-                filterdTasks = (tasks.filter(item.isDone))
-            };
-
+            /* GPT code 
+                let curentfilter = "all";
+    
+                if (curentfilter === "acive"){
+                    filterdTasks = (tasks.filter(!task.isDone))
+                }else if (curentfilter === "completed"){
+                    filterdTasks = (tasks.filter(item.isDone))
+                };
+            */
             let index = 0
             for (let item of tasks) {
                 let content =
@@ -159,14 +160,14 @@
             storeTasks()
             fillOnThePage()
         }
-        // ===================  Storage functions ===========================
+        // ===================  Storage functions ======================== //
 
         function storeTasks() {
             let arrString = JSON.stringify(tasks)
             localStorage.setItem("items", arrString)
         }
 
-        
+
 
     </script>
 </body>
