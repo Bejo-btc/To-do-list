@@ -4,155 +4,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/normalize.css">
+<link rel="stylesheet" href="css/normalize.css">
     <link rel="stylesheet" href="css/style.css">
     <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-    <link rel="stylesheet" href="css/bootstrap.min.css">
+    
+
     <title>To Do Tasks</title>
 </head>
 
 <body>
-    <div class="container d-flex justify-content-center align-items-center ">
-        <header>
-            <img src="images/bg-desktop-light.jpg" alt="light-bg" class="w-100 ">
-        </header>
-        <div class="wrapper position-absolute">
-            <div class="title-one position-relative d-flex justify-content-between align-items-center mb-4">
-                <h1 class="text-white">TODO</h1>
-                <img src="images/icon-moon.svg" alt="moon-icone">
-            </div>
-            <input type="text" placeholder=" Create new todo..." class="mb-3" id="add-input">
-
-            <div id="list">
-                <div id="all">
-                    <div class="task position-relative">
-                        <div class="check">
-                            <img src="images/icon-check.svg" alt="check" class="done position-absolute">
-                        </div>
-                        <input type="text" placeholder=" Create new todo..." value=""> <img src="images/icon-cross.svg"
-                            alt="cross" class="position-absolute cross w-100">
-                    </div>
-                    <!-- one task -->
-                </div>
-                <!-- tasks -->
-
-                <div class="total d-flex justify-content-between align-items-center p-2 mb-3 ">
-                    <span>5 items left </span>
-                    <div>
-                        <span class="on">All</span>
-                        <span>Active</span>
-                        <span>Complete</span>
-                    </div>
-                    <div>
-                        <span>Clear</span>
-                        <span>Complete</span>
-                    </div>
-                </div>
-            </div>
-
-            <p class=" text-center text-black-50"> Drag and drop to reorder list</p>
-
-        </div>
-    </div>
-    <script>
-
-
-        let tasks = [
-            {
-                "title": "mission one",
-                "isDone": true
-            },
-            {
-                "title": "mission two",
-                "isDone": false
-            },
-            {
-                "title": "mission there",
-                "isDone": false
-            }
-        ]
-
-        tasks = JSON.parse(localStorage.getItem("items"));
-
-        function fillOnThePage() {
-            document.getElementById("all").innerHTML = ""
-            let index = 0
-            for (let item of tasks) {
-
-                let content =
-                    `
-                <div id="all">
-                    <div class="task position-relative">
-                        <div class="check ${item.isDone ? "complete" : ''}">
-                            <img src="images/icon-check.svg" alt="check" class="done position-absolute" onclick=completeTask(${index})>
-                        </div>
-                        <input type="text" placeholder=" Create new todo..." value="${item.title}" class="${item.isDone ? "finsh-input" : ''}"> <img src="images/icon-cross.svg"
-                            alt="cross" class="position-absolute cross" onclick=deleteTask(${index})>             
-                        </div>
-                    <!-- one task -->
-                </div>
-                <!-- tasks -->
-            `
-                document.getElementById("all").innerHTML += content;
-                index++
-            }
-
-        }
-        fillOnThePage()
-        // fix the input field so it add text after presing enter not befor
-        document.getElementById("add-input").addEventListener("click", function () {
-            let task = document.getElementById("add-input").value
-            let taskObj = {
-                "title": `${task}`,
-                "isDone": false
-            }
-            tasks.push(taskObj)
-            storgeItems()
-            fillOnThePage()
-        })
-
-
-        function deleteTask(index) {
-            let task = tasks[index]
-            let item = confirm("delete: " + task.title + "?")
-            if (item) {
-                tasks.splice(index, 1)
-                storgeItems()
-                fillOnThePage()
-            }
-
-        }
-
-        function completeTask(index) {
-            let task = tasks[index]
-            task.isDone = !task.isDone
-            storgeItems()
-            // another way
-            // if (task.isDone) {
-            //     task.isDone = false
-            // } else {
-            //     task.isDone = true
-            // }
-            fillOnThePage()
-        }
-
-
-
-        // ============== Storege Funtions ================
-        function storgeItems() {
-            let arrayString = JSON.stringify("tasks")
-            let task = localStorage.setItem('items', tasks)
-        }
-        /* edit any task
-        function editTask(index) {
-             let newTask = prompt("adjest")
-            fillOnThePage()
-        }
-         */
-
-    </script>
+<header>
+   <h1>To Do </h1>
+   <input type="text" >
+</header>
 </body>
 
 </html>
